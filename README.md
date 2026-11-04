@@ -1,6 +1,34 @@
 # MathPlayground
 Python implementation to play with math
 
+## Solids, sliced
+
+Open [`web/polyhedron-slices/index.html`](web/polyhedron-slices/index.html)
+directly in a modern browser, or serve the repository with
+`python3 -m http.server 8000` and visit
+<http://127.0.0.1:8000/web/polyhedron-slices/>. The page works offline without
+dependencies or a build step.
+
+Inspired by the supplied reference image, nine colored wireframe polyhedra rotate
+while a horizontal plane sweeps from bottom to top every 14 seconds at 1× speed.
+White polygons and dots show the actual plane–edge intersections. The gallery
+includes the five Platonic solids, cuboctahedron, truncated octahedron,
+icosidodecahedron, and truncated tetrahedron, with their symbols and topology
+counts. Rear edges are dimmed to make the three-dimensional shapes readable.
+
+Pause or resume, choose a speed, freeze solid rotation, or move the shared height
+slider to pause at a particular slice. Drag a solid to rotate it independently;
+keyboard users can focus a solid and use the arrow keys. Reset restores the
+initial view and controls. Reduced-motion preferences start the animation paused.
+The layout adapts from three columns to two on narrow screens.
+
+Run the geometry checks, including face/edge topology, exact cube sections,
+convexity, and recovering each solid's volume by integrating its slices:
+
+```bash
+node --test web/polyhedron-slices/geometry.test.js
+```
+
 ## Scale Lab
 
 Open [`web/scale-lab/index.html`](web/scale-lab/index.html) directly in a modern

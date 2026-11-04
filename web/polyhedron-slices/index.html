@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nine rotating polyhedra, one rising plane. Explore the changing cross-sections of Platonic and Archimedean solids.">
+  <meta name="theme-color" content="#11110f">
+  <title>Solids, Sliced · MathPlayground</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="geometry.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="masthead"><a href="../../README.md" class="brand"><span aria-hidden="true">✳</span> MathPlayground</a><span class="edition">GEOMETRY STUDIES <span>/</span> 02</span></div>
+    <div class="intro"><div><p class="eyebrow">A moving plane. An evolving polygon.</p><h1>Solids, <em>sliced.</em></h1></div><p class="lede">Watch a plane rise through nine rotating solids.<br>Every white outline is a new cross-section.</p></div>
+  </header>
+
+  <section class="laboratory" aria-label="Polyhedron cross-section explorer">
+    <div class="toolbar">
+      <div class="transport"><button id="play" type="button"><span id="play-icon" aria-hidden="true">Ⅱ</span> <span id="play-label">Pause</span></button><button id="reset" class="quiet" type="button" aria-label="Reset animation"><span aria-hidden="true">↺</span> Reset</button></div>
+      <label class="rotation"><input id="rotation" type="checkbox" checked> Rotate solids</label>
+      <label class="speed">Speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <span class="status"><i id="status-dot" aria-hidden="true"></i><span id="status" role="status">Sweeping upward</span></span>
+    </div>
+    <div class="slice-control"><label for="height">PLANE HEIGHT <span>y</span></label><span class="endpoint" aria-hidden="true">Bottom</span><input id="height" type="range" min="0" max="1000" step="1" value="260" aria-describedby="height-hint"><span class="endpoint" aria-hidden="true">Top</span><output id="height-value" for="height">−0.53</output></div>
+    <div class="gallery" id="gallery"></div>
+    <p class="interaction-hint" id="height-hint"><span aria-hidden="true">↔</span> Drag any solid to turn it. Move the height slider to pause and inspect a slice.</p>
+  </section>
+
+  <section class="reading" aria-labelledby="reading-title"><div><p class="eyebrow">One dimension less</p><h2 id="reading-title">A solid holds<br>countless polygons.</h2></div><div class="reading-copy"><p>The translucent plane stays horizontal as it travels from bottom to top. Where it meets a solid’s edges, points appear. Join those points in order and you get the <strong>cross-section</strong> — a flat polygon living inside a three-dimensional shape.</p><p>As the solid turns, different edges meet the plane. A cube can reveal a triangle, a quadrilateral, a pentagon, or even a hexagon. Pause at any height and turn it to see for yourself.</p><div class="legend"><span><i class="wire"></i> Solid’s edges</span><span><i class="plane"></i> Horizontal plane</span><span><i class="section"></i> Cross-section</span></div><p class="notation">Below each solid: its Schläfli symbol or vertex configuration. V, E, F count vertices, edges, and faces.</p></div></section>
+  <footer><span>MathPlayground <span aria-hidden="true">✳</span></span><span>Nine solids. Infinitely many slices.</span></footer>
+  <noscript>Enable JavaScript to see the rotating solids and their cross-sections.</noscript>
+</main>
+</body>
+</html>
