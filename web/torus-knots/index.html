@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nine torus knots, one continuous thread. Follow animated paths around a wireframe torus and explore their crossings.">
+  <meta name="theme-color" content="#0b0c0c">
+  <title>Torus Knots · MathPlayground</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="math.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="masthead"><a class="brand" href="../../README.md"><span aria-hidden="true">✳</span> MathPlayground</a><span class="edition">GEOMETRY STUDIES <span>/</span> 03</span></div>
+    <div class="intro"><div><p class="eyebrow">Around the surface. Through the hole.</p><h1>Torus <em>knots.</em></h1></div><p class="lede">A closed loop on the surface of a doughnut,<br> winding around it without ever meeting itself.</p></div>
+    <p class="introduction">The first is the <strong>trefoil</strong>, the simplest true knot. Follow the white point around each continuous thread; where two strands appear to cross, one passes above the other.</p>
+  </header>
+
+  <section class="laboratory" aria-label="Animated gallery of nine torus knots">
+    <div class="toolbar">
+      <div class="transport"><button id="play" type="button"><span id="play-icon" aria-hidden="true">Ⅱ</span> <span id="play-label">Pause</span></button><button id="reset" class="quiet" type="button"><span aria-hidden="true">↺</span> Reset</button></div>
+      <label class="mesh-control"><input id="mesh" type="checkbox" checked> Torus mesh</label>
+      <label class="speed">Speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <span class="status"><i id="status-dot" aria-hidden="true"></i><span id="status" role="status">Following the thread</span></span>
+    </div>
+    <div class="gallery-heading"><span class="script-label">one continuous thread</span><span id="view-label">VIEW DOWN THE AXIS</span></div>
+    <div id="gallery" class="gallery"></div>
+    <div class="timeline"><label for="phase">Loop position</label><input id="phase" type="range" min="0" max="1000" step="1" value="0" aria-describedby="phase-hint"><output id="phase-value" for="phase">0%</output></div>
+    <div class="view-controls"><label for="tilt">Tilt the torus</label><input id="tilt" type="range" min="0" max="70" step="1" value="0" aria-describedby="tilt-hint"><output id="tilt-value" for="tilt">0°</output><span id="tilt-hint">Tilt to see how the strands pass over and under.</span></div>
+  </section>
+  <p class="interaction-hint" id="phase-hint">Move the loop slider to pause and inspect. One complete circuit takes 16 seconds at 1×.</p>
+
+  <section class="reading" aria-labelledby="reading-title">
+    <div><p class="eyebrow">The shape of a loop</p><h2 id="reading-title">Two numbers.<br> One knot.</h2></div>
+    <div class="reading-copy">
+      <p><strong>T(p, q)</strong> goes <strong>p</strong> times around the torus’s axis and <strong>q</strong> times around its tube, through the hole. When <strong>gcd(p, q) = 1</strong>, the path closes into a single knot.</p>
+      <div class="formula"><span>(r cos pt, r sin pt, ρ sin qt)</span><span>r = 1 + ρ cos qt <span class="formula-note">· ρ = 0.48 · 0 ≤ t ≤ 2π</span></span></div>
+      <p>The crossing number is the fewest crossings in any drawing of the knot: <strong>c = min(p(q − 1), q(p − 1))</strong>. Since p &lt; q for all nine here, the view straight down the axis shows exactly <strong>c = q(p − 1)</strong>: 3 for the trefoil, and 24 for T(5, 6). Tilting changes the projection, while the knot stays the same.</p>
+      <div class="legend"><span><i class="thread"></i> Closed knot</span><span><i class="tracer"></i> Moving point &amp; trail</span><span><i class="wire"></i> Torus surface</span></div>
+    </div>
+  </section>
+  <footer><span>MathPlayground <span aria-hidden="true">✳</span></span><p>Inspired by the matharium torus-knot gallery in the supplied reference.</p><span>A little topology in motion.</span></footer>
+  <noscript>Enable JavaScript to see the nine knots and animate their paths.</noscript>
+</main>
+</body>
+</html>

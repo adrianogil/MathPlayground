@@ -1,6 +1,32 @@
 # MathPlayground
 Python implementation to play with math
 
+## Torus knots
+
+Open [`web/torus-knots/index.html`](web/torus-knots/index.html) directly in a
+modern browser, or serve the repository with `python3 -m http.server 8000` and
+visit <http://127.0.0.1:8000/web/torus-knots/>. It works offline without
+dependencies or a build step.
+
+The supplied screenshot becomes an animated gallery of nine colored torus knots:
+trefoil, cinquefoil, septafoil, T(3,4), nonafoil, T(3,5), T(3,7), T(4,5), and
+T(5,6). White points and short trails follow the closed paths on faint torus
+meshes. Strands are drawn in depth order, with gaps and shading at overpasses.
+Each label shows its winding numbers and minimal crossing count.
+
+Pause or resume, change speed, scrub the loop position, hide the torus mesh, or
+tilt all nine tori to inspect the over/under crossings. One circuit takes 16
+seconds at 1× speed. Reset restores the initial phase, speed, mesh, and axis
+view. Reduced-motion preferences start playback paused. The grid adapts from
+three columns to two on phones; controls support keyboard and touch input.
+
+Run the geometry checks, including the torus equation, closure, independently
+enumerated projection crossings, depth ordering, and tracer continuity:
+
+```bash
+node --test web/torus-knots/math.test.js
+```
+
 ## Solids, sliced
 
 Open [`web/polyhedron-slices/index.html`](web/polyhedron-slices/index.html)
