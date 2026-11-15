@@ -1,6 +1,36 @@
 # MathPlayground
 Python implementation to play with math
 
+## Multiplicar em partes
+
+Open [`web/distributive-property/index.html`](web/distributive-property/index.html)
+directly in a modern browser, or serve the repository with
+`python3 -m http.server 8000` and visit
+<http://127.0.0.1:8000/web/distributive-property/>. This Brazilian Portuguese
+exploration works offline without dependencies or a build step.
+
+Enter factors A and B, choose which one to decompose, and move the colored
+decomposition slider. Splitting B shows `A × (B₁ + B₂)`; splitting A shows
+`(A₁ + A₂) × B`. Four visible steps show the decomposition, distribution,
+both partial products, and their final sum. A proportional diagram connects
+the two parts with the calculation, while the original product stays visible.
+
+Inputs accept values from −10,000 to 10,000 with up to two decimal places,
+using either a decimal comma or point without thousands separators. Integer
+arithmetic preserves exact partial products with up to four decimal places.
+The first part can also be typed; presets split by place value or into halves.
+Parts retain the selected factor's sign, including zero endpoints. If exact
+halves need a third decimal place, the two parts differ by 0.01 with an explicit
+explanation. Invalid factors hide results until corrected. Keyboard arrows,
+labelled controls, status announcements, and a responsive layout support
+keyboard, screen-reader, and mobile use.
+
+Run the arithmetic checks:
+
+```bash
+node --test web/distributive-property/math.test.js
+```
+
 ## Torus knots
 
 Open [`web/torus-knots/index.html`](web/torus-knots/index.html) directly in a

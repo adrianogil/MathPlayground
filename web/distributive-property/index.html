@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a propriedade distributiva: decomponha um dos fatores com uma barra deslizante e acompanhe cada etapa da multiplicação.">
+  <title>Multiplicar em partes · MathPlayground</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="math.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">×</span> MathPlayground <span class="brand-separator">/</span> <span class="brand-section">Em partes</span></div>
+        <span class="top-note">UM LABORATÓRIO DE IDEIAS</span>
+      </div>
+      <div class="hero">
+        <div><p class="eyebrow">Explore a propriedade distributiva</p><h1>Multiplicar é<br><em>somar partes.</em></h1></div>
+        <p class="intro">Uma conta pode ter muitos caminhos.<br>Divida um dos números, multiplique cada parte e veja o resultado se encontrar.</p>
+      </div>
+    </header>
+
+    <section class="lab" aria-label="Laboratório de multiplicação">
+      <aside class="controls">
+        <p class="eyebrow">01 / O ponto de partida</p>
+        <h2>Sua multiplicação</h2>
+        <div class="number-pair">
+          <label for="number-a">Número A<input id="number-a" type="text" inputmode="decimal" value="12" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="number-help input-error"></label>
+          <span class="multiply-sign" aria-hidden="true">×</span>
+          <label for="number-b">Número B<input id="number-b" type="text" inputmode="decimal" value="18" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="number-help input-error"></label>
+        </div>
+        <p class="help" id="number-help">De −10.000 a 10.000, com até 2 casas decimais. Use vírgula ou ponto, sem separador de milhar.</p>
+        <p class="error" id="input-error" role="alert"></p>
+
+        <fieldset class="factor-choice">
+          <legend>Qual número vamos decompor?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="factor" value="A"><span>Número A</span></label>
+            <label><input type="radio" name="factor" value="B" checked><span>Número B</span></label>
+          </div>
+        </fieldset>
+        <div class="rule-note"><span class="rule-icon" aria-hidden="true">↳</span><div><strong>A mesma conta, outro caminho.</strong><p id="symbolic-rule">A × (B₁ + B₂) = A × B₁ + A × B₂</p></div></div>
+        <div class="examples"><p class="eyebrow">Experimente também</p><div class="example-buttons"><button type="button" data-example="12,18">12 × 18</button><button type="button" data-example="7,23">7 × 23</button><button type="button" data-example="2.5,4.8">2,5 × 4,8</button><button type="button" data-example="-6,14">−6 × 14</button></div></div>
+      </aside>
+
+      <div class="explorer" id="explorer">
+        <div class="section-heading"><p class="eyebrow">02 / Divida e descubra</p><span class="live-badge"><i aria-hidden="true"></i> Em tempo real</span></div>
+        <h2 class="main-equation" id="main-equation"></h2>
+        <div class="slider-header"><label for="split">Barra de decomposição</label><output id="split-ratio" for="split"></output></div>
+        <p class="slider-help" id="split-help">Arraste o marcador para mudar o tamanho de cada parte.</p>
+        <input id="split" class="split-slider" type="range" min="0" max="1800" value="1000" step="100" aria-describedby="split-help split-detail">
+        <div class="part-readouts"><span class="teal"><i aria-hidden="true"></i><span id="part-one-label"></span></span><span class="coral"><i aria-hidden="true"></i><span id="part-two-label"></span></span></div>
+        <div class="split-tools">
+          <label for="first-part"><span id="first-part-label">Valor de B₁</span><input id="first-part" type="text" inputmode="decimal" value="10" maxlength="24" autocomplete="off" aria-describedby="part-error"></label>
+          <div class="preset-buttons"><button type="button" id="suggest">Separar por ordem</button><button type="button" id="half">Dividir ao meio</button></div>
+        </div>
+        <p class="error" id="part-error" role="alert"></p>
+        <p class="sr-only" id="split-detail"></p>
+
+        <div class="diagram" id="diagram" role="img" aria-label="Representação das duas partes da multiplicação">
+          <div class="diagram-top" id="diagram-top"></div>
+          <div class="diagram-body"><span class="diagram-side" id="diagram-side"></span><div class="area"><div class="area-part area-one" id="area-one"><span id="area-one-value"></span></div><div class="area-part area-two" id="area-two"><span id="area-two-value"></span></div></div></div>
+        </div>
+        <p class="diagram-caption" id="diagram-caption"></p>
+        <div class="invariant"><span class="equals-mark" aria-hidden="true">=</span><p>As partes mudam.<br><strong>O produto continua <span id="constant-product"></span>.</strong></p><span class="invariant-value" id="invariant-value"></span></div>
+      </div>
+      <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">A × B</span><h2>Vamos montar sua conta?</h2><p>Preencha os dois números com valores válidos para explorar a decomposição.</p></div>
+    </section>
+
+    <section class="steps-section" id="steps-section" aria-labelledby="steps-heading">
+      <div class="steps-heading"><div><p class="eyebrow">03 / O caminho completo</p><h2 id="steps-heading">Cada etapa, à vista.</h2></div><p>Distribuir, multiplicar e reunir.</p></div>
+      <ol class="steps">
+        <li><div class="step-title"><span>1</span><h3>Decompor</h3></div><p class="step-description">Escreva o fator como uma soma.</p><div class="step-equation" id="step-decompose"></div></li>
+        <li><div class="step-title"><span>2</span><h3>Distribuir</h3></div><p class="step-description">Multiplique por cada parcela.</p><div class="step-equation" id="step-distribute"></div></li>
+        <li><div class="step-title"><span>3</span><h3>Multiplicar</h3></div><p class="step-description">Calcule os dois produtos.</p><div class="step-equation" id="step-multiply"></div></li>
+        <li class="final-step"><div class="step-title"><span>4</span><h3>Somar</h3></div><p class="step-description">Junte os resultados parciais.</p><div class="step-equation" id="step-add"></div></li>
+      </ol>
+      <p class="check-equation" id="check-equation"></p>
+    </section>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <footer><span>MathPlayground <span aria-hidden="true">↗</span> Multiplicar em partes</span><p>Arraste. Experimente. Encontre seu caminho.</p></footer>
+    <noscript>Ative o JavaScript para usar este laboratório interativo.</noscript>
+  </main>
+</body>
+</html>
