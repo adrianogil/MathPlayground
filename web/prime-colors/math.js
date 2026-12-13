@@ -33,4 +33,14 @@ function relatedTo(selection, candidate) {
     : selection.powers.has(candidate.value);
 }
 
-if (typeof module !== "undefined") module.exports = { factorize, powerProduct, relatedTo };
+// The unfiltered board includes every number. Count each matching tile once,
+// even when it is a repeated factor or also appears in the prime-only grid.
+function cumulativeCounts(selection, entries) {
+  let count = 0;
+  return entries.map(number => {
+    if (!selection || relatedTo(selection, number)) count++;
+    return count;
+  });
+}
+
+if (typeof module !== "undefined") module.exports = { factorize, powerProduct, relatedTo, cumulativeCounts };

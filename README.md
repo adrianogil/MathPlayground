@@ -226,6 +226,13 @@ select 1 to reveal every prime. Select the same number again or use the reset
 button to clear the selection. Arrow keys move through the grid. Enter and Space
 select the focused number.
 
+The animated cumulative chart counts matches from 1 through each position
+on the current board. Select 1 to count primes, a prime to count its multiples,
+or a composite to count its distinct prime factors. For example, selecting 7
+gives 6 matches through 42 and 14 through 100. With no filter, every integer
+counts. Hover, drag or focus the chart and use the arrow keys to inspect a
+position without changing the selection.
+
 The inspector opens with 60 as a worked example. Each arc around the number
 corresponds to one colored band, clockwise from the top. For repeated factors,
 the equation appears in both exponential and expanded form. On small screens,

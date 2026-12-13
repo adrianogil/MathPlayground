@@ -9,6 +9,7 @@
   <script src="i18n.js" defer></script>
   <script src="math.js" defer></script>
   <script src="art.js" defer></script>
+  <script src="chart.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -47,46 +48,63 @@
     </header>
 
     <div class="workspace">
-      <section class="board" aria-labelledby="grid-title">
-        <h2 class="sr-only" id="grid-title" data-i18n="gridTitle">O jardim dos números</h2>
-        <div class="toolbar">
-          <nav class="grid-versions" aria-labelledby="grid-version-label">
-            <span class="sr-only" id="grid-version-label" data-i18n="gridSizeLabel">Tamanho da grade</span>
-            <a href="../prime-colors/index.html" aria-current="page">
-              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zm10 0h6v6h-6zM2 12h6v6H2zm10 0h6v6h-6z"/></svg>
-              10×10
-            </a>
-            <a href="../prime-colors-20x20/index.html">
-              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2zM7.33 2v16m5.34-16v16M2 7.33h16M2 12.67h16"/></svg>
-              20×20
-            </a>
-          </nav>
-          <div class="modes">
-            <button type="button" id="colors-only" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="M8 2v16m4-16v16"/></svg>
-              <span data-i18n="colorsOnly">Só cores</span>
-            </button>
-            <button type="button" id="patterns" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="m3 9 6-6m-6 12L15 3m-4 14 6-6"/></svg>
-              <span data-i18n="patterns">Texturas</span>
-            </button>
-          </div>
-        </div>
-        <p class="grid-scroll-hint" data-i18n="gridScrollHint">Deslize para ver as 20 colunas.</p>
-        <div class="grid-scroll"><div id="number-grid" class="number-grid" aria-label="Números de 1 a 100"></div></div>
-        <div class="board-footer">
-          <span class="dot-hint"><i class="prime-marker" aria-hidden="true"></i><span data-i18n="primeDot">Um ponto indica um primo</span></span>
-          <span data-i18n="bandsHint">Uma faixa por fator primo</span>
-        </div>
-        <section class="prime-board" aria-labelledby="prime-grid-title">
+      <div class="explorer">
+        <section class="count-chart" aria-labelledby="chart-heading">
           <div class="section-heading">
-            <h2 id="prime-grid-title" data-i18n="primeGridTitle">Apenas os primos</h2>
-            <span class="count">25</span>
+            <div>
+              <h2 id="chart-heading" data-i18n="chartTitle">Contagem acumulada</h2>
+              <p id="chart-series"></p>
+            </div>
+            <div class="chart-total" aria-hidden="true"><strong id="chart-count"></strong><span id="chart-limit"></span></div>
           </div>
-          <p data-i18n="primeGridHint">Clique em um primo para destacar seus múltiplos na grade acima. Clique novamente para desmarcar.</p>
-          <div class="grid-scroll"><div id="prime-grid" class="number-grid" aria-labelledby="prime-grid-title"></div></div>
+          <div class="plot">
+            <svg id="count-plot" aria-hidden="true"></svg>
+            <input id="chart-position" type="range" min="1" max="100" value="100"
+                   aria-labelledby="chart-heading chart-series">
+          </div>
         </section>
-      </section>
+
+        <section class="board" aria-labelledby="grid-title">
+          <h2 class="sr-only" id="grid-title" data-i18n="gridTitle">O jardim dos números</h2>
+          <div class="toolbar">
+            <nav class="grid-versions" aria-labelledby="grid-version-label">
+              <span class="sr-only" id="grid-version-label" data-i18n="gridSizeLabel">Tamanho da grade</span>
+              <a href="../prime-colors/index.html" aria-current="page">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zm10 0h6v6h-6zM2 12h6v6H2zm10 0h6v6h-6z"/></svg>
+                10×10
+              </a>
+              <a href="../prime-colors-20x20/index.html">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2zM7.33 2v16m5.34-16v16M2 7.33h16M2 12.67h16"/></svg>
+                20×20
+              </a>
+            </nav>
+            <div class="modes">
+              <button type="button" id="colors-only" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="M8 2v16m4-16v16"/></svg>
+                <span data-i18n="colorsOnly">Só cores</span>
+              </button>
+              <button type="button" id="patterns" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="m3 9 6-6m-6 12L15 3m-4 14 6-6"/></svg>
+                <span data-i18n="patterns">Texturas</span>
+              </button>
+            </div>
+          </div>
+          <p class="grid-scroll-hint" data-i18n="gridScrollHint">Deslize para ver as 20 colunas.</p>
+          <div class="grid-scroll"><div id="number-grid" class="number-grid" aria-label="Números de 1 a 100"></div></div>
+          <div class="board-footer">
+            <span class="dot-hint"><i class="prime-marker" aria-hidden="true"></i><span data-i18n="primeDot">Um ponto indica um primo</span></span>
+            <span data-i18n="bandsHint">Uma faixa por fator primo</span>
+          </div>
+          <section class="prime-board" aria-labelledby="prime-grid-title">
+            <div class="section-heading">
+              <h2 id="prime-grid-title" data-i18n="primeGridTitle">Apenas os primos</h2>
+              <span class="count">25</span>
+            </div>
+            <p data-i18n="primeGridHint">Clique em um primo para destacar seus múltiplos na grade acima. Clique novamente para desmarcar.</p>
+            <div class="grid-scroll"><div id="prime-grid" class="number-grid" aria-labelledby="prime-grid-title"></div></div>
+          </section>
+        </section>
+      </div>
 
       <aside class="sidebar">
         <section class="inspector" aria-labelledby="detail-heading">

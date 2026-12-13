@@ -91,20 +91,53 @@ h1 em { color: var(--violet); font: italic 1.08em/1 Georgia, serif; letter-spaci
 
 /* Grid, mode switches and the prime-only view. */
 .workspace {
+  --chart-height: 178px;
+  --chart-space: calc(var(--chart-height) + 22px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(326px, 29vw, 376px);
   align-items: start;
   gap: 22px;
 }
-.board, .legend, .inspector {
+.board, .legend, .inspector, .count-chart {
   background: white;
   border-radius: 24px;
   box-shadow: 0 6px 20px #28204f06, 0 2px 4px #28204f03;
   padding: 22px;
   border: 1px solid var(--line);
 }
+.explorer { min-width: 0; }
+.count-chart {
+  position: sticky;
+  top: 10px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: var(--chart-height);
+  margin-bottom: 16px;
+  padding: 14px 20px 12px;
+  box-shadow: 0 -12px 0 var(--paper), 0 6px 18px #28204f0a;
+}
+#chart-series { font-size: 12px; }
+.chart-total { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+#chart-count { color: var(--violet); font-size: 26px; letter-spacing: -.04em; }
+.plot { position: relative; flex: 1; min-height: 0; }
+#count-plot { position: absolute; width: 100%; height: 100%; color: var(--violet); }
+.chart-axes text { font: 500 11px "Avenir Next", Avenir, sans-serif; fill: var(--muted); }
+.chart-axes line { stroke: var(--line); stroke-dasharray: 4 4; }
+#chart-position {
+  position: absolute;
+  inset: 0 15px 15px 30px;
+  margin: 0;
+  width: calc(100% - 45px);
+  height: calc(100% - 15px);
+  opacity: 0;
+  cursor: crosshair;
+}
+.plot:focus-within { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 6px; }
 .board { container-type: inline-size; }
 .toolbar { margin-bottom: 20px; font-size: 13px; }
+.toolbar :is(a, button) { scroll-margin-top: var(--chart-space); }
 .grid-versions, .modes { display: flex; gap: 6px; }
 .grid-versions { background: #f2f1f8; border-radius: 12px; padding: 4px; gap: 3px; }
 .grid-versions a { height: 34px; padding: 0 14px; color: var(--muted); border-radius: 9px; }
@@ -129,6 +162,7 @@ body[data-grid-size="20"] .number-grid { min-width: 755px; }
   border-radius: 18%;
   background: #ebeaf2;
   scroll-margin: 10px;
+  scroll-margin-top: var(--chart-space);
 }
 .bands { position: absolute; inset: 0; display: flex; border-radius: inherit; overflow: hidden; z-index: -1; }
 .band, .swatch { background-color: var(--color); }
@@ -342,12 +376,13 @@ footer strong { color: var(--ink); }
   .top-bar { height: 60px; }
   .hero { min-height: 0; }
   .hero p { font-size: 13px; }
-  .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .sidebar { display: contents; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; --chart-height: 148px; --chart-space: calc(var(--chart-height) + 12px); }
+  .sidebar, .explorer { display: contents; }
+  .count-chart { order: -2; top: 6px; margin: 0; padding: 10px 14px; gap: 4px; border-radius: 18px; }
   .board, .legend { padding: 18px; }
   .inspector {
     position: sticky;
-    top: 6px;
+    top: calc(6px + var(--chart-space));
     order: -1;
     z-index: 5;
     display: grid;
@@ -357,7 +392,7 @@ footer strong { color: var(--ink); }
     padding: 10px 14px;
     border-radius: 18px;
     align-items: center;
-    max-height: 64dvh;
+    max-height: min(64dvh, calc(100dvh - var(--chart-space) - 20px));
     overflow: auto;
   }
   .inspector .section-heading { display: none; }
@@ -372,7 +407,7 @@ footer strong { color: var(--ink); }
   #play { min-width: 36px; width: auto; padding: 0 8px; }
   #details { display: inline-flex; border-radius: 10px; }
   .expanded #details { transform: rotate(180deg); }
-  .number-tile, .prime-key { scroll-margin-top: 132px; }
+  .number-tile, .prime-key, .toolbar :is(a, button) { scroll-margin-top: calc(132px + var(--chart-space)); }
   .prime-legend { grid-template-columns: repeat(auto-fit, minmax(59px, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -384,6 +419,11 @@ footer strong { color: var(--ink); }
   #wave { width: 30%; }
 }
 @media (max-width: 570px) {
+  .workspace { --chart-height: 136px; }
+  .count-chart { padding: 9px 10px; }
+  .count-chart h2 { font-size: 15px; }
+  .chart-total { font-size: 12px; }
+  #chart-count { font-size: 21px; }
   main { width: calc(100% - 20px); }
   .top-bar { height: 54px; margin: 0 4px; }
   .brand { font-size: 15px; gap: 6px; }
@@ -419,6 +459,20 @@ footer strong { color: var(--ink); }
   .legend { padding: 15px; }
   .prime-key { min-height: 42px; }
   footer { font-size: 12px; padding: 18px 6px; }
+}
+@media (max-width: 900px) and (min-height: 591px) {
+  /* Keep moving tiles out of the gap between the two sticky panels. */
+  .count-chart::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% + 1px) -1px auto;
+    height: 12px;
+    background: var(--paper);
+  }
+}
+@media (max-height: 590px) {
+  .workspace { --chart-space: 0px; }
+  .count-chart { position: static; }
 }
 @media (max-width: 365px) {
   #selected-tile { width: 58px; }

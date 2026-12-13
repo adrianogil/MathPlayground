@@ -50,6 +50,7 @@ const clear = document.querySelector("#clear-filter");
 const modes = ["colors-only", "patterns"];
 const versions = document.querySelectorAll(".grid-versions a");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const updateCountChart = createCountChart(numbers, reducedMotion);
 const tiles = [];
 const intervalMs = 2400;
 play.style.setProperty("--interval", `${intervalMs}ms`);
@@ -183,6 +184,7 @@ function renderSelection(animate = true) {
     button.classList.toggle("is-factor", Boolean(!selected?.prime && relatedTo(selected, number)));
   }
   renderInspector();
+  updateCountChart(selected, animate);
   updateVersionLinks();
 }
 
@@ -204,7 +206,7 @@ function step(direction) {
   const tile = grid.children[selected.value - 1];
   const rect = tile.getBoundingClientRect();
   const bounds = viewport.getBoundingClientRect();
-  const top = matchMedia("(max-width: 900px)").matches ? inspector.offsetHeight + 14 : 8;
+  const top = parseFloat(getComputedStyle(tile).scrollMarginTop);
   if (rect.top < top || rect.bottom > innerHeight - 8 || rect.left < bounds.left || rect.right > bounds.right) {
     tile.scrollIntoView({
       block: "nearest", inline: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth"

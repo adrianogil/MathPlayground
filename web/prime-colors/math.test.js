@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { factorize, powerProduct, relatedTo } = require("./math.js");
+const { factorize, powerProduct, relatedTo, cumulativeCounts } = require("./math.js");
 const translations = require("./i18n.js");
 
 const entries = Array.from({ length: 400 }, (_, index) => factorize(index + 1));
@@ -41,6 +41,21 @@ test("the same selection drives the main grid, prime grid and palette", () => {
   }
   assert.deepEqual(matches(256, 400), [2]);
   assert.deepEqual(matches(397, 400), [397]);
+});
+
+test("cumulative counts include the current position and only distinct matching tiles", () => {
+  const board = entries.slice(0, 100);
+  assert.deepEqual(cumulativeCounts(null, board), board.map(n => n.value));
+  assert.deepEqual(cumulativeCounts(factorize(7), board), board.map(n => Math.floor(n.value / 7)));
+  const primes = cumulativeCounts(factorize(1), board);
+  assert.deepEqual(primes.slice(0, 10), [0, 1, 2, 2, 3, 3, 4, 4, 4, 4]);
+  assert.equal(primes.at(-1), 25);
+  const factors = cumulativeCounts(factorize(36), board);
+  assert.deepEqual(factors.slice(0, 5), [0, 1, 2, 2, 2]);
+  assert.equal(factors.at(-1), 2);
+  assert.equal(cumulativeCounts(factorize(1), entries).at(-1), 78);
+  assert.equal(cumulativeCounts(factorize(2), entries).at(-1), 200);
+  assert.equal(cumulativeCounts(factorize(256), entries).at(-1), 1);
 });
 
 test("all five languages cover the same controls and substitution names", () => {
