@@ -43,4 +43,14 @@ function cumulativeCounts(selection, entries) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { factorize, powerProduct, relatedTo, cumulativeCounts };
+function factorCount({ factors, powers }, mode) {
+  if (mode === "prime") return factors.length;
+  if (mode === "distinct") return powers.size;
+  if (mode !== "divisors") throw new RangeError("Unknown factor count mode");
+  // A divisor can use each prime anywhere from zero times to its full exponent.
+  let count = 1;
+  for (const exponent of powers.values()) count *= exponent + 1;
+  return count;
+}
+
+if (typeof module !== "undefined") module.exports = { factorize, powerProduct, relatedTo, cumulativeCounts, factorCount };

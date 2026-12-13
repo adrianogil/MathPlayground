@@ -51,6 +51,8 @@ const modes = ["colors-only", "patterns"];
 const versions = document.querySelectorAll(".grid-versions a");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const updateCountChart = createCountChart(numbers, reducedMotion);
+const factorMode = document.querySelector("#factor-mode");
+const updateFactorChart = createFactorChart(numbers, factorMode, reducedMotion);
 const tiles = [];
 const intervalMs = 2400;
 play.style.setProperty("--interval", `${intervalMs}ms`);
@@ -185,6 +187,7 @@ function renderSelection(animate = true) {
   }
   renderInspector();
   updateCountChart(selected, animate);
+  updateFactorChart(selected || example, animate);
   updateVersionLinks();
 }
 
@@ -219,6 +222,7 @@ function step(direction) {
 function updateVersionLinks() {
   const params = new URLSearchParams();
   if (language !== "pt-BR") params.set("lang", language);
+  if (factorMode.value !== "prime") params.set("factors", factorMode.value);
   if (!example) params.set("n", selected?.value ?? 0);
   for (const id of modes) {
     if (document.body.classList.contains(id)) params.set(id, "1");
@@ -269,6 +273,13 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") setPlaying(false);
 });
 const settings = new URLSearchParams(location.hash.slice(1));
+if (Array.from(factorMode.options).some(option => option.value === settings.get("factors"))) {
+  factorMode.value = settings.get("factors");
+}
+factorMode.addEventListener("change", () => {
+  updateFactorChart(selected || example, true);
+  updateVersionLinks();
+});
 if (settings.has("n")) {
   example = null;
   selected = numbers[Number(settings.get("n")) - 1] ?? null;

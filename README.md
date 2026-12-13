@@ -233,6 +233,13 @@ gives 6 matches through 42 and 14 through 100. With no filter, every integer
 counts. Hover, drag or focus the chart and use the arrow keys to inspect a
 position without changing the selection.
 
+The second line chart shows the factor count of each number from 2 to 100
+(2 to 400 on the larger board). The marker follows the selected number during
+playback. The default counts prime factors with repetition, one per colored
+band. Use the menu to count distinct primes or all positive divisors instead.
+For example, 12 has three prime factors with repetition (2 × 2 × 3), two
+distinct primes (2 and 3) and six positive divisors (1, 2, 3, 4, 6 and 12).
+
 The inspector opens with 60 as a worked example. Each arc around the number
 corresponds to one colored band, clockwise from the top. For repeated factors,
 the equation appears in both exponential and expanded form. On small screens,

@@ -49,20 +49,36 @@
 
     <div class="workspace">
       <div class="explorer">
-        <section class="count-chart" aria-labelledby="chart-heading">
-          <div class="section-heading">
-            <div>
+        <div class="charts">
+          <section class="count-chart" aria-labelledby="chart-heading">
+            <div class="chart-header">
               <h2 id="chart-heading" data-i18n="chartTitle">Contagem acumulada</h2>
               <p id="chart-series"></p>
+              <div class="chart-total" aria-hidden="true"><strong id="chart-count"></strong><span id="chart-limit"></span></div>
             </div>
-            <div class="chart-total" aria-hidden="true"><strong id="chart-count"></strong><span id="chart-limit"></span></div>
-          </div>
-          <div class="plot">
-            <svg id="count-plot" aria-hidden="true"></svg>
-            <input id="chart-position" type="range" min="1" max="400" value="400"
-                   aria-labelledby="chart-heading chart-series">
-          </div>
-        </section>
+            <div class="plot">
+              <svg id="count-plot" aria-hidden="true"></svg>
+              <input id="chart-position" type="range" min="1" max="400" value="400"
+                     aria-labelledby="chart-heading chart-series">
+            </div>
+          </section>
+          <section class="factor-chart" aria-labelledby="factor-heading">
+            <div class="chart-header">
+              <h2 id="factor-heading" data-i18n="factorTitle">Número de fatores</h2>
+              <select id="factor-mode" aria-labelledby="factor-heading">
+                <option value="prime" data-i18n="factorRepeated">Primos com repetição</option>
+                <option value="distinct" data-i18n="factorDistinct">Primos distintos</option>
+                <option value="divisors" data-i18n="factorDivisors">Todos os divisores</option>
+              </select>
+              <div class="chart-total" aria-hidden="true"><span id="factor-value"></span><strong id="factor-count"></strong></div>
+            </div>
+            <div class="plot">
+              <svg id="factor-plot" aria-hidden="true"></svg>
+              <input id="factor-position" type="range" min="2" max="400" value="60"
+                     aria-labelledby="factor-heading factor-mode">
+            </div>
+          </section>
+        </div>
 
         <section class="board" aria-labelledby="grid-title">
           <h2 class="sr-only" id="grid-title" data-i18n="gridTitle">O jardim dos números</h2>

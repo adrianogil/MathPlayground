@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { factorize, powerProduct, relatedTo, cumulativeCounts } = require("./math.js");
+const { factorize, powerProduct, relatedTo, cumulativeCounts, factorCount } = require("./math.js");
 const translations = require("./i18n.js");
 
 const entries = Array.from({ length: 400 }, (_, index) => factorize(index + 1));
@@ -56,6 +56,22 @@ test("cumulative counts include the current position and only distinct matching 
   assert.equal(cumulativeCounts(factorize(1), entries).at(-1), 78);
   assert.equal(cumulativeCounts(factorize(2), entries).at(-1), 200);
   assert.equal(cumulativeCounts(factorize(256), entries).at(-1), 1);
+});
+
+test("factor counts are per number and distinguish repeated primes, distinct primes and divisors", () => {
+  const modes = ["prime", "distinct", "divisors"];
+  for (const [value, expected] of [
+    [2, [1, 1, 2]], [12, [3, 2, 6]], [60, [4, 3, 12]], [64, [6, 1, 7]],
+    [97, [1, 1, 2]], [100, [4, 2, 9]], [256, [8, 1, 9]], [400, [6, 2, 15]]
+  ]) {
+    assert.deepEqual(modes.map(mode => factorCount(factorize(value), mode)), expected);
+  }
+  for (const entry of entries.slice(1)) {
+    const divisors = entries.filter(n => entry.value % n.value === 0);
+    assert.equal(factorCount(entry, "divisors"), divisors.length);
+    assert.equal(factorCount(entry, "distinct"), divisors.filter(n => n.prime).length);
+    assert.equal(factorCount(entry, "prime"), entry.factors.length);
+  }
 });
 
 test("all five languages cover the same controls and substitution names", () => {
