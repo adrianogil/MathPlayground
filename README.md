@@ -217,19 +217,32 @@ composites. The number 1 is neutral because it has no prime factors.
 
 The page starts in Brazilian Portuguese. The language selector at the top also
 offers English, French, Japanese, and Korean, including translated explanations
-and accessibility labels. Switching languages preserves selections and highlights.
+and accessibility labels. Switching languages preserves selections and highlights. Switching grid sizes
+keeps the language, display options and any selection that fits the new grid.
 
-Select a prime in the grid to highlight all its multiples. Select a composite
-to highlight its distinct prime factors in the grid and palette, while keeping
-the selected composite visible. Selecting 1 highlights all 25 primes in both
-grids; “Show all numbers” clears the highlights. The palette also toggles
-highlights for a prime's multiples.
-Click the selected grid number again to deselect it and clear its highlights.
-A second grid below contains only the 25 primes. It shares selection and
-highlighting with the main grid, including highlighting a composite's prime
-factors and deselecting a prime from either grid.
-Every grid selection shows its factorization. Arrow keys move through the ten-column grid; Enter or
-Space selects the focused number. No dependencies or build step are required.
+Selecting a prime in either grid or the palette shows its multiples and updates
+the inspector. Select a composite to highlight its distinct prime factors, or
+select 1 to reveal every prime. Select the same number again or use the reset
+button to clear the selection. Arrow keys move through the grid. Enter and Space
+select the focused number.
+
+The inspector opens with 60 as a worked example. Each arc around the number
+corresponds to one colored band, clockwise from the top. For repeated factors,
+the equation appears in both exponential and expanded form. On small screens,
+expand the compact inspector to see the full explanation.
+
+- **Colors only** hides the labels and prime dots in both grids. Accessible
+  names and the inspector still identify each number.
+- **Textures** adds eight repeating patterns to the bands, palette and factor
+  swatches. Both display options work independently.
+- **Play sequence** starts at 1 or continues from your selection. It advances
+  every 2.4 seconds, wrapping at the end.
+  Pause with the button, Escape or a manual selection. Use the arrows beside
+  the ring for individual steps. Playback is opt-in. The introduction, grid
+  ripples and ring animations respect the system reduced-motion preference.
+
+Run the factorization, highlighting and translation checks with
+`node --test web/prime-colors/math.test.js`.
 
 ### 20×20 edition
 
