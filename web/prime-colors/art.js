@@ -66,5 +66,10 @@ function drawFlower(svg, inks) {
     sector.append(petals);
     drawing.append(sector);
   });
+  // Mark the first arc so even a single-color prime has a visible rotation.
+  drawing.append(svgNode("circle", {
+    cx: 0, cy: -102, r: 4, transform: "rotate(3.5)",
+    fill: "white", stroke: "#ffffff55", "stroke-width": 5
+  }));
   svg.replaceChildren(drawing);
 }

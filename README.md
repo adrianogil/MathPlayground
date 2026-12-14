@@ -241,8 +241,9 @@ band. Use the menu to count distinct primes or all positive divisors instead.
 For example, 12 has three prime factors with repetition (2 × 2 × 3), two
 distinct primes (2 and 3) and six positive divisors (1, 2, 3, 4, 6 and 12).
 
-The inspector opens with 60 as a worked example. Each arc around the number
-corresponds to one colored band, clockwise from the top. For repeated factors,
+The inspector opens with 60 as a worked example. The ring turns clockwise
+around the stationary number. Each arc corresponds to one colored band,
+starting at the white dot and proceeding clockwise. For repeated factors,
 the equation appears in both exponential and expanded form. On small screens,
 expand the compact inspector to see the full explanation.
 
@@ -277,7 +278,8 @@ move by 20 cells. On narrow screens, the grids scroll horizontally to preserve
 Open `web/prime-colors-spiral/index.html` or choose **Spiral** above either
 grid. The circles start with 1 in the center and wind clockwise from 2 on the
 right through 100. Select a circle or play the sequence to trace the path
-from the center and update the two charts below. Right and Down move focus
+from the center and update the two charts below. Related circles have lavender
+outlines and bob in a wave that travels outward. Right and Down move focus
 outward by one number. Left and Up move inward. Press Enter or Space to select.
 
 ## Interactive Trachtenberg walkthrough
