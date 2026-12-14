@@ -20,11 +20,11 @@ body { --width: clamp(1050px, 100dvh + 335px, 1180px); }
 .charts::after { content: none; }
 .prime-board { margin-top: 16px; }
 .board { padding-block: 16px; }
-.toolbar { margin-bottom: 8px; }
-.board-footer { padding-top: 8px; }
+.toolbar { margin-bottom: 0; }
+.board-footer { padding-top: 0; }
 .spiral-stage {
   position: relative;
-  width: min(100%, max(525px, 100dvh - 198px));
+  width: min(100%, max(541px, 100dvh - 182px));
   aspect-ratio: 1;
   margin-inline: auto;
   container-type: inline-size;
@@ -56,25 +56,38 @@ body { --width: clamp(1050px, 100dvh + 335px, 1180px); }
   min-width: 0;
   box-shadow: 0 1px 3px #241d4d1a;
 }
-#number-grid .number-tile:first-child {
+#number-grid .number-tile:first-child:not(.is-muted) {
   background: #e8e5f7;
   border: 1.5px solid #968bc6;
 }
+#number-grid .is-related[aria-pressed="false"] {
+  box-shadow: 0 0 0 .18cqw white, 0 0 0 .49cqw #9285de, 0 .2cqw 1.1cqw #6246e64d;
+}
 #number-grid .number-tile[aria-pressed="true"] {
-  box-shadow: 0 0 0 .25cqw white, 0 0 0 .65cqw var(--ink), 0 4px 12px #24195d42;
+  box-shadow: 0 0 0 .22cqw white, 0 0 0 .72cqw var(--ink), 0 4px 12px #24195d42;
 }
 #number-grid .number-label {
   min-width: 1.6em;
   height: 1.6em;
   padding: 0 .14em;
-  font-size: clamp(9px, 2.4cqw, 17px);
+  font-size: clamp(9px, 2.55cqw, 18px);
 }
-#number-grid .number-tile:last-child .number-label { font-size: clamp(8px, 2.15cqw, 15px); }
+#number-grid .number-tile:last-child .number-label { font-size: clamp(8px, 2.3cqw, 16px); }
 #number-grid .number-tile:first-child .number-label { background: none; }
+#number-grid .number-tile[aria-pressed="true"] .number-label { background: var(--ink); color: white; }
 #number-grid .band + .band { box-shadow: inset max(1px, .23cqw) 0 #ffffffef; }
 #number-grid .is-prime::after { bottom: 6%; width: max(2px, .6cqw); box-shadow: 0 0 0 .7px #fffc; }
 @media (prefers-reduced-motion: no-preference) {
-  #number-grid .number-tile { animation-delay: calc(var(--wave) * 1.25s); }
+  #number-grid .number-tile {
+    animation: arrive .46s cubic-bezier(.2,.85,.33,1.23) calc(var(--wave) * 1.25s) backwards,
+               var(--drift, none);
+  }
+  #number-grid .is-related[aria-pressed="false"] {
+    --drift: spiral-drift 3.4s ease-in-out calc(var(--wave) * -3.4s) infinite;
+  }
+  @keyframes spiral-drift {
+    50% { translate: -50% -54%; }
+  }
   #spiral-track { stroke-dasharray: 1; animation: trace 1.3s linear backwards; }
   #spiral-progress { transition: stroke-dashoffset .65s ease; }
 }

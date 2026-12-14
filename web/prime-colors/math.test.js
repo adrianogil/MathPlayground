@@ -79,7 +79,8 @@ test("the spiral starts at the center and winds clockwise without overlapping or
   assert.equal(points.length, 100);
   assert.deepEqual(points[0], { x: 50, y: 50 });
   assert.equal(points[1].y, 50);
-  assert.ok(points[1].x > 50);
+  // The selected and related outlines extend .72 and .49 units beyond the circles.
+  assert.ok(points[1].x - 50 > diameter + .72 + .49);
   let radius = 0;
   for (const [i, { x, y }] of points.entries()) {
     const r = Math.hypot(x - 50, y - 50);
@@ -91,7 +92,7 @@ test("the spiral starts at the center and winds clockwise without overlapping or
       assert.ok((prev.x - 50) * (y - 50) - (prev.y - 50) * (x - 50) > 0);
     }
     for (const other of points.slice(i + 1)) {
-      assert.ok(Math.hypot(x - other.x, y - other.y) > diameter);
+      assert.ok(Math.hypot(x - other.x, y - other.y) > diameter + 2 * .49);
     }
   }
 });

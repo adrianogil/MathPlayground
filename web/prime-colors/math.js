@@ -57,17 +57,18 @@ function factorCount({ factors, powers }, mode) {
 // grows, decrease the angle between neighbors to keep the spacing uniform.
 function numberSpiral(count) {
   const spacing = 1.16;
-  const slope = 1.42 / (2 * Math.PI);
+  const slope = 1.26 / (2 * Math.PI);
   const centers = [{ x: 0, y: 0 }];
   let radius = 0;
   let angle = 0;
   for (let i = 1; i < count; i++) {
-    radius = spacing + slope * angle;
+    // Leave room for the two adjoining rings when 1 highlights the primes.
+    radius = 1.22 + slope * angle;
     centers.push({ x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
     angle += spacing / Math.hypot(radius, slope);
   }
   // Use the same percentage scale on both axes, with space for focus rings.
-  const diameter = 50 / (radius + .7);
+  const diameter = 50 / (radius + .65);
   return {
     diameter,
     points: centers.map(({ x, y }) => ({ x: 50 + x * diameter, y: 50 + y * diameter }))
