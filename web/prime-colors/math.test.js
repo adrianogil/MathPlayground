@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { factorize, powerProduct, relatedTo, cumulativeCounts, factorCount } = require("./math.js");
+const { factorize, powerProduct, relatedTo, cumulativeCounts, factorCount, numberSpiral } = require("./math.js");
 const translations = require("./i18n.js");
 
 const entries = Array.from({ length: 400 }, (_, index) => factorize(index + 1));
@@ -71,6 +71,28 @@ test("factor counts are per number and distinguish repeated primes, distinct pri
     assert.equal(factorCount(entry, "divisors"), divisors.length);
     assert.equal(factorCount(entry, "distinct"), divisors.filter(n => n.prime).length);
     assert.equal(factorCount(entry, "prime"), entry.factors.length);
+  }
+});
+
+test("the spiral starts at the center and winds clockwise without overlapping or clipping", () => {
+  const { points, diameter } = numberSpiral(100);
+  assert.equal(points.length, 100);
+  assert.deepEqual(points[0], { x: 50, y: 50 });
+  assert.equal(points[1].y, 50);
+  assert.ok(points[1].x > 50);
+  let radius = 0;
+  for (const [i, { x, y }] of points.entries()) {
+    const r = Math.hypot(x - 50, y - 50);
+    assert.ok(r + diameter / 2 <= 50);
+    if (i) assert.ok(r > radius);
+    radius = r;
+    if (i > 1) {
+      const prev = points[i - 1];
+      assert.ok((prev.x - 50) * (y - 50) - (prev.y - 50) * (x - 50) > 0);
+    }
+    for (const other of points.slice(i + 1)) {
+      assert.ok(Math.hypot(x - other.x, y - other.y) > diameter);
+    }
   }
 });
 

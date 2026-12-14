@@ -157,7 +157,7 @@ h1 em { color: var(--violet); font: italic 1.08em/1 Georgia, serif; letter-spaci
 }
 .plot:focus-within { outline: 2px solid var(--chart-color); outline-offset: 2px; border-radius: 6px; }
 .board { container-type: inline-size; }
-.toolbar { margin-bottom: 20px; font-size: 13px; }
+.toolbar { margin-bottom: 20px; font-size: 13px; flex-wrap: wrap; }
 .toolbar :is(a, button) { scroll-margin-top: var(--chart-space); }
 .grid-versions, .modes { display: flex; gap: 6px; }
 .grid-versions { background: #f2f1f8; border-radius: 12px; padding: 4px; gap: 3px; }
@@ -373,8 +373,13 @@ footer strong { color: var(--ink); }
   .is-prime::after { width: 3px; bottom: 5%; }
   .number-tile[aria-pressed="true"] { box-shadow: 0 0 0 1px white, 0 0 0 3px var(--ink); }
 }
+@container (width < 445px) {
+  .grid-versions, .modes { width: 100%; }
+  .grid-versions a, .modes button { flex: 1; }
+  .grid-versions a { white-space: nowrap; }
+  .modes button { min-height: 32px; }
+}
 @container (width < 400px) {
-  .toolbar { flex-wrap: wrap; }
   .toolbar .icon { display: none; }
   .modes { gap: 4px; }
   .modes button, .grid-versions a { padding: 0 7px; }

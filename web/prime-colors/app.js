@@ -1,8 +1,9 @@
 "use strict";
 
-// Both offline pages share behavior and translations, with a fixed grid size.
+// The spiral uses the same numbers and colors as the 10×10 edition.
 const gridSize = document.body.dataset.gridSize === "20" ? 20 : 10;
 const maximum = gridSize * gridSize;
+const spiral = document.body.dataset.layout === "spiral" ? numberSpiral(maximum) : null;
 
 let language = "pt-BR";
 function t(key, values = {}) {
@@ -61,7 +62,7 @@ let playback = null;
 // A worked example keeps all the colors visible on the first visit.
 let example = numbers[59];
 
-// Colors occupy the same positions in both editions. Textures repeat, so the
+// Colors occupy the same positions in all layouts. Textures repeat, so the
 // numerical labels and full factorization remain available independently.
 function mark(className, prime) {
   const { color, contrast, texture } = inks.get(prime);
@@ -81,6 +82,7 @@ function describe(number) {
 }
 
 function populateGrid(container, entries) {
+  const winding = spiral && container === grid;
   entries.forEach((number, index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -88,7 +90,12 @@ function populateGrid(container, entries) {
     button.dataset.number = number.value;
     const row = Math.floor(index / gridSize);
     const column = index % gridSize;
-    button.style.setProperty("--wave", (row + column) / (gridSize * 2 - 2));
+    button.style.setProperty("--wave", winding ? index / (maximum - 1) : (row + column) / (gridSize * 2 - 2));
+    if (winding) {
+      const { x, y } = spiral.points[index];
+      button.style.left = x + "%";
+      button.style.top = y + "%";
+    }
     const bands = document.createElement("span");
     bands.className = "bands";
     number.factors.forEach(prime => bands.append(mark("band", prime)));
@@ -98,14 +105,15 @@ function populateGrid(container, entries) {
     button.append(bands, label);
     button.addEventListener("click", () => selectNumber(number));
     button.addEventListener("keydown", event => {
-      const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -gridSize, ArrowDown: gridSize }[event.key];
+      const stride = winding ? 1 : gridSize;
+      const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -stride, ArrowDown: stride }[event.key];
       if (offset === undefined) return;
       event.preventDefault();
       const target = Math.max(0, Math.min(entries.length - 1, index + offset));
       container.children[target].focus();
     });
     container.append(button);
-    tiles.push({ button, number, row, column });
+    tiles.push({ button, number, row, column, winding });
   });
 }
 
@@ -163,6 +171,9 @@ function renderInspector() {
 
 function renderSelection(animate = true) {
   const origin = selected ? selected.value - 1 : 0;
+  if (spiral) {
+    document.querySelector("#spiral-progress").style.strokeDashoffset = 1 - origin / (maximum - 1);
+  }
   const row = Math.floor(origin / gridSize);
   const column = origin % gridSize;
   for (const tile of tiles) {
@@ -174,10 +185,12 @@ function renderSelection(animate = true) {
     if (!animate || reducedMotion.matches) continue;
     tile.pulse?.cancel();
     if (!selected || related || number === selected) {
-      const distance = Math.hypot(tile.column - column, tile.row - row);
+      const delay = tile.winding
+        ? Math.abs(number.value - 1 - origin) * 500 / maximum
+        : Math.hypot(tile.column - column, tile.row - row) * 400 / gridSize;
       tile.pulse = button.animate([
         { scale: "1" }, { scale: ".89", offset: .24 }, { scale: "1.07", offset: .58 }, { scale: "1" }
-      ], { duration: 460, delay: distance * 400 / gridSize, easing: "ease-in-out" });
+      ], { duration: 460, delay, easing: "ease-in-out" });
     }
   }
   for (const button of legend.children) {
@@ -204,7 +217,7 @@ function step(direction) {
   selected = numbers[(index + direction + maximum) % maximum];
   example = null;
   renderSelection();
-  // Follow an advancing row only when it leaves the visible portion of the grid.
+  // Only scroll when the next number would be out of view.
   const viewport = grid.parentElement;
   const tile = grid.children[selected.value - 1];
   const rect = tile.getBoundingClientRect();
@@ -239,7 +252,14 @@ function setPlaying(active) {
   label.textContent = t(label.dataset.i18n);
 }
 
-drawWave(document.querySelector("#wave"));
+if (spiral) {
+  grid.style.setProperty("--diameter", spiral.diameter + "%");
+  const points = spiral.points.map(({ x, y }) => x + "," + y).join(" ");
+  document.querySelector("#spiral-track").setAttribute("points", points);
+  document.querySelector("#spiral-progress").setAttribute("points", points);
+} else {
+  drawWave(document.querySelector("#wave"));
+}
 populateGrid(grid, numbers);
 populateGrid(primeGrid, primes);
 for (const number of primes) {
@@ -302,7 +322,8 @@ document.querySelector("#details").addEventListener("click", event => {
 function setLanguage(locale) {
   language = Object.hasOwn(translations, locale) ? locale : "pt-BR";
   document.documentElement.lang = language;
-  document.title = `${t("title")} · ${gridSize}×${gridSize}`;
+  const layout = spiral ? t("spiral") : `${gridSize}×${gridSize}`;
+  document.title = `${t("title")} · ${layout}`;
   document.querySelector('meta[name="description"]').content = t("description");
   document.querySelector("#language").value = language;
   for (const element of document.querySelectorAll("[data-i18n]")) {

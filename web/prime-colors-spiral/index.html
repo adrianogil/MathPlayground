@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore os fatores primos dos números de 1 a 100 por meio das cores.">
+  <title>Espiral de números · MathPlayground</title>
+  <link rel="stylesheet" href="../prime-colors/styles.css">
+  <link rel="stylesheet" href="spiral.css">
+  <script src="../prime-colors/i18n.js" defer></script>
+  <script src="../prime-colors/math.js" defer></script>
+  <script src="../prime-colors/art.js" defer></script>
+  <script src="../prime-colors/chart.js" defer></script>
+  <script src="../prime-colors/app.js" defer></script>
+</head>
+<body data-layout="spiral">
+  <main>
+    <header>
+      <div class="top-bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="#6a52ec" d="M1 17A16 16 0 0 1 17 1v16Z"/>
+            <circle fill="#ff8866" cx="27" cy="9" r="8"/>
+            <path fill="#23b69e" d="M1 35 9 19l8 16Z"/>
+            <path fill="#f9be34" d="M19 19h16v16a16 16 0 0 1-16-16Z"/>
+          </svg>
+          MathPlayground
+        </div>
+        <h1 id="spiral-title" data-i18n="spiralTitle">Espiral de números</h1>
+        <label class="language-picker">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+          <span class="sr-only" data-i18n="language">Idioma</span>
+          <select id="language">
+            <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+            <option value="en" lang="en">English</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+          </select>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="explorer">
+        <section class="board" aria-labelledby="spiral-title">
+          <div class="toolbar">
+            <nav class="grid-versions" aria-labelledby="grid-version-label">
+              <span class="sr-only" id="grid-version-label" data-i18n="gridSizeLabel">Visualização</span>
+              <a href="../prime-colors/index.html">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zm10 0h6v6h-6zM2 12h6v6H2zm10 0h6v6h-6z"/></svg>
+                10×10
+              </a>
+              <a href="../prime-colors-20x20/index.html">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2zM7.33 2v16m5.34-16v16M2 7.33h16M2 12.67h16"/></svg>
+                20×20
+              </a>
+              <a href="../prime-colors-spiral/index.html" aria-current="page">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10a1 1 0 1 1 1 1 2.5 2.5 0 1 1-2.5-2.5A4.5 4.5 0 1 1 4 13a7 7 0 1 1 14-1"/></svg>
+                <span data-i18n="spiral">Espiral</span>
+              </a>
+            </nav>
+            <div class="modes">
+              <button type="button" id="colors-only" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="M8 2v16m4-16v16"/></svg>
+                <span data-i18n="colorsOnly">Só cores</span>
+              </button>
+              <button type="button" id="patterns" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="m3 9 6-6m-6 12L15 3m-4 14 6-6"/></svg>
+                <span data-i18n="patterns">Texturas</span>
+              </button>
+            </div>
+          </div>
+          <div class="spiral-stage">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <polyline id="spiral-track" pathLength="1"/>
+              <polyline id="spiral-progress" pathLength="1"/>
+            </svg>
+            <div id="number-grid" role="group" aria-label="Números de 1 a 100"></div>
+          </div>
+          <div class="board-footer">
+            <span class="dot-hint"><i class="prime-marker" aria-hidden="true"></i><span data-i18n="primeDot">Um ponto indica um primo</span></span>
+            <span data-i18n="bandsHint">Uma faixa por fator primo</span>
+          </div>
+        </section>
+
+        <div class="charts">
+          <section class="count-chart" aria-labelledby="chart-heading">
+            <div class="chart-header">
+              <h2 id="chart-heading" data-i18n="chartTitle">Contagem acumulada</h2>
+              <p id="chart-series"></p>
+              <div class="chart-total" aria-hidden="true"><strong id="chart-count"></strong><span id="chart-limit"></span></div>
+            </div>
+            <div class="plot">
+              <svg id="count-plot" aria-hidden="true"></svg>
+              <input id="chart-position" type="range" min="1" max="100" value="100"
+                     aria-labelledby="chart-heading chart-series">
+            </div>
+          </section>
+          <section class="factor-chart" aria-labelledby="factor-heading">
+            <div class="chart-header">
+              <h2 id="factor-heading" data-i18n="factorTitle">Número de fatores</h2>
+              <select id="factor-mode" aria-labelledby="factor-heading">
+                <option value="prime" data-i18n="factorRepeated">Primos com repetição</option>
+                <option value="distinct" data-i18n="factorDistinct">Primos distintos</option>
+                <option value="divisors" data-i18n="factorDivisors">Todos os divisores</option>
+              </select>
+              <div class="chart-total" aria-hidden="true"><span id="factor-value"></span><strong id="factor-count"></strong></div>
+            </div>
+            <div class="plot">
+              <svg id="factor-plot" aria-hidden="true"></svg>
+              <input id="factor-position" type="range" min="2" max="100" value="60"
+                     aria-labelledby="factor-heading factor-mode">
+            </div>
+          </section>
+        </div>
+
+        <section class="board prime-board" aria-labelledby="prime-grid-title">
+          <div class="section-heading">
+            <h2 id="prime-grid-title" data-i18n="primeGridTitle">Apenas os primos</h2>
+            <span class="count">25</span>
+          </div>
+          <p data-i18n="primeGridHint">Selecione um primo para destacar seus múltiplos acima. Selecione novamente para desmarcar.</p>
+          <div class="grid-scroll"><div id="prime-grid" class="number-grid" aria-labelledby="prime-grid-title"></div></div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="inspector" aria-labelledby="detail-heading">
+          <div class="section-heading">
+            <h2 id="detail-heading" data-i18n="detailHeading">Fatoração</h2>
+            <span id="number-kind" class="kind"></span>
+          </div>
+          <div class="orbit">
+            <button type="button" id="previous" data-label="previous">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+            </button>
+            <div id="selected-tile" aria-hidden="true">
+              <svg id="flower" viewBox="-110 -110 220 220"></svg>
+              <strong id="selected-value"></strong>
+            </div>
+            <button type="button" id="next" data-label="next">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div id="number-detail" aria-live="polite" aria-atomic="true">
+            <h3 id="equation"></h3>
+            <div id="expanded"></div>
+            <div id="factor-chips" class="factor-chips"></div>
+            <p id="explanation"></p>
+            <p id="filter-status"></p>
+          </div>
+          <div class="actions">
+            <button type="button" id="play">
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path class="play-symbol" d="M5 3 17 10 5 17Z"/>
+                <path class="pause-symbol" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+              </svg>
+              <span data-i18n="play">Animar sequência</span>
+            </button>
+            <button type="button" id="clear-filter" data-label="clear">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>
+            </button>
+            <button type="button" id="details" aria-expanded="false" aria-controls="number-detail" data-label="detailHeading">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </section>
+        <section class="legend" aria-labelledby="legend-heading">
+          <div class="section-heading"><h2 id="legend-heading" data-i18n="legendHeading">A paleta dos primos</h2><span class="count">25</span></div>
+          <p data-i18n="legendHint">Escolha um primo para encontrar seus múltiplos.</p>
+          <div id="prime-legend" class="prime-legend"></div>
+        </section>
+      </aside>
+    </div>
+    <footer><strong data-i18n="oneQuestion">E o número 1?</strong> <span data-i18n="oneFooter">Ele não é primo nem composto, por isso não tem cores de fatores primos.</span></footer>
+    <noscript>Ative o JavaScript para ver a espiral e os fatores primos de cada número.</noscript>
+  </main>
+</body>
+</html>

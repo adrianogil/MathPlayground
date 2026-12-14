@@ -217,8 +217,9 @@ composites. The number 1 is neutral because it has no prime factors.
 
 The page starts in Brazilian Portuguese. The language selector at the top also
 offers English, French, Japanese, and Korean, including translated explanations
-and accessibility labels. Switching languages preserves selections and highlights. Switching grid sizes
-keeps the language, display options and any selection that fits the new grid.
+and accessibility labels. Switching languages preserves selections and highlights.
+Switching between the two grids and the spiral keeps the language, display
+options and any selection that fits the new layout.
 
 Selecting a prime in either grid or the palette shows its multiples and updates
 the inspector. Select a composite to highlight its distinct prime factors, or
@@ -255,21 +256,29 @@ expand the compact inspector to see the full explanation.
   the ring for individual steps. Playback is opt-in. The introduction, grid
   ripples and ring animations respect the system reduced-motion preference.
 
-Run the factorization, highlighting and translation checks with
+Run the factorization, highlighting, spiral geometry and translation checks with
 `node --test web/prime-colors/math.test.js`.
 
 ### 20×20 edition
 
 Open `web/prime-colors-20x20/index.html` for a separate grid of 1–400, with all
-78 primes in the grid below it. Both pages share the scripts, translations, and
-stylesheet in `web/prime-colors/`, and link to each other at the top. They work
-offline without a build step. The existing primes keep the same colors; the
+78 primes in the grid below it. All three layouts share scripts, translations
+and styles from `web/prime-colors/`. They work offline without a build step.
+The existing primes keep the same colors. The
 extended palette assigns a unique color to each additional prime through 400.
 
 The 20×20 edition keeps the same selection, deselection, factor highlighting,
 and language controls. Selecting 1 highlights all 78 primes. Up/down arrow keys
 move by 20 cells. On narrow screens, the grids scroll horizontally to preserve
 20 columns and readable numbers.
+
+### Number spiral
+
+Open `web/prime-colors-spiral/index.html` or choose **Spiral** above either
+grid. The circles start with 1 in the center and wind clockwise from 2 on the
+right through 100. Select a circle or play the sequence to trace the path
+from the center and update the two charts below. Right and Down move focus
+outward by one number. Left and Up move inward. Press Enter or Space to select.
 
 ## Interactive Trachtenberg walkthrough
 
